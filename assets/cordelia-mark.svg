@@ -3,12 +3,13 @@
        Drill chevrons (2.5 on a 32 grid, round caps and joins). Our own
        drawing: eight arcs for the outline (four lobes a side), a line for the
        fissure, and two folds a side that curl inwards from where the lobes
-       meet. One colour: it is stroked in currentColor, so it takes the colour
-       of the text around it. macos/app/Sources/Mark.swift draws the same
-       shape. -->
+       meet. At the back, one arc of the lobes' radius, turned over, joins
+       the two back lobes smoothly where the fissure ends. One colour: it is
+       stroked in currentColor, so it takes the colour of the text around
+       it. macos/app/Sources/Mark.swift draws the same shape. -->
   <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M16 6.444 A4.9 4.9 0 0 1 25.297 8.766 A4.4 4.4 0 0 1 27.01 16.3 A4.4 4.4 0 0 1 25.3 23.833 A4.9 4.9 0 0 1 16 25.956 A4.9 4.9 0 0 1 6.7 23.833 A4.4 4.4 0 0 1 4.99 16.3 A4.4 4.4 0 0 1 6.703 8.766 A4.9 4.9 0 0 1 16 6.444 Z"/>
-    <path d="M16 6.444 V25.956"/>
+    <path d="M16 6.444 A4.9 4.9 0 0 1 25.297 8.766 A4.4 4.4 0 0 1 27.01 16.3 A4.4 4.4 0 0 1 25.3 23.833 A4.9 4.9 0 0 1 18.2 28.178 A4.9 4.9 0 0 0 13.8 28.178 A4.9 4.9 0 0 1 6.7 23.833 A4.4 4.4 0 0 1 4.99 16.3 A4.4 4.4 0 0 1 6.703 8.766 A4.9 4.9 0 0 1 16 6.444 Z"/>
+    <path d="M16 6.444 V27.657"/>
     <path d="M6.703 8.766 C8.2 9.8 10.6 10.2 10.9 12.6"/>
     <path d="M25.297 8.766 C23.8 9.8 21.4 10.2 21.1 12.6"/>
     <path d="M4.99 16.3 C7 16.4 9.4 16.6 10.2 18.9"/>

@@ -12,7 +12,9 @@ let MARK = "cordelia"
 
 // The shape on a 32-unit grid with y running down, as the SVG has it: eight
 // arcs for the outline (four lobes a side), a line for the fissure, and two
-// folds a side that curl inwards from where the lobes meet.
+// folds a side that curl inwards from where the lobes meet. At the back, one
+// arc of the lobes' radius, turned over, joins the two back lobes smoothly
+// where the fissure ends.
 private let GRID: CGFloat = 32
 private let STROKE: CGFloat = 2.5
 
@@ -20,6 +22,9 @@ private struct Lobe {
     let centre: CGPoint
     let radius: CGFloat
     let from, to: CGPoint
+    /// Each lobe turns clockwise; the arc that joins the two back lobes
+    /// turns the other way.
+    var clockwise = true
 }
 
 /// Clockwise from the notch at the top: down the right side, up the left.
@@ -31,9 +36,11 @@ private let OUTLINE: [Lobe] = [
     Lobe(centre: CGPoint(x: 24.1, y: 19.6), radius: 4.4,
          from: CGPoint(x: 27.01, y: 16.3), to: CGPoint(x: 25.3, y: 23.833)),
     Lobe(centre: CGPoint(x: 20.4, y: 23.8), radius: 4.9,
-         from: CGPoint(x: 25.3, y: 23.833), to: CGPoint(x: 16, y: 25.956)),
+         from: CGPoint(x: 25.3, y: 23.833), to: CGPoint(x: 18.2, y: 28.178)),
+    Lobe(centre: CGPoint(x: 16, y: 32.557), radius: 4.9,
+         from: CGPoint(x: 18.2, y: 28.178), to: CGPoint(x: 13.8, y: 28.178), clockwise: false),
     Lobe(centre: CGPoint(x: 11.6, y: 23.8), radius: 4.9,
-         from: CGPoint(x: 16, y: 25.956), to: CGPoint(x: 6.7, y: 23.833)),
+         from: CGPoint(x: 13.8, y: 28.178), to: CGPoint(x: 6.7, y: 23.833)),
     Lobe(centre: CGPoint(x: 7.9, y: 19.6), radius: 4.4,
          from: CGPoint(x: 6.7, y: 23.833), to: CGPoint(x: 4.99, y: 16.3)),
     Lobe(centre: CGPoint(x: 7.9, y: 13), radius: 4.4,
@@ -42,7 +49,7 @@ private let OUTLINE: [Lobe] = [
          from: CGPoint(x: 6.703, y: 8.766), to: CGPoint(x: 16, y: 6.444)),
 ]
 
-private let FISSURE = (CGPoint(x: 16, y: 6.444), CGPoint(x: 16, y: 25.956))
+private let FISSURE = (CGPoint(x: 16, y: 6.444), CGPoint(x: 16, y: 27.657))
 
 /// The folds of the left side, as cubic curves: start, two controls, end. The
 /// right side is their mirror image.
@@ -72,7 +79,7 @@ func strokeCordeliaMark(in rect: NSRect, weight: CGFloat = STROKE) {
         let centre = place(lobe.centre)
         path.appendArc(withCenter: centre, radius: lobe.radius * scale,
                        startAngle: angle(centre, place(lobe.from)),
-                       endAngle: angle(centre, place(lobe.to)), clockwise: true)
+                       endAngle: angle(centre, place(lobe.to)), clockwise: lobe.clockwise)
     }
     path.close()
     path.move(to: place(FISSURE.0))
