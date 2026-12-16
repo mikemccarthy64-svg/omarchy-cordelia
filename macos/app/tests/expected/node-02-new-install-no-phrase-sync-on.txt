@@ -23,14 +23,14 @@ tooltip: Cordelia: memory stays here: no recovery phrase yet
             tip: Click to copy the command
         This Device's Key  |  cordelia_pk1hzpzd9…7wtvt5 · for add-device there   {-> copy-key}
             tip: Click to copy this device's key
-────
-    This device sends nothing. These stay on this machine.   {info, disabled}
-[ ] Home Memory   {-> home on}
-        runs: cordelia sync home on
-        tip: What Claude remembers outside any project. Click to sync it. Asks first.
-[x] ~/notes   {-> stop ~/notes}
-        runs: cordelia sync unmap /tmp/.tmpXuEPUV/home/notes
-        tip: Mapped as lab. Click to stop syncing it here.
+    Your Folders: 1   {submenu}
+        This device sends nothing. These stay on this machine.   {info, disabled}
+    [ ] Home Memory   {-> home on}
+            runs: cordelia sync home on
+            tip: What Claude remembers outside any project. Click to sync it. Asks first.
+    [x] ~/notes   {-> stop ~/notes}
+            runs: cordelia sync unmap /tmp/.tmpXuEPUV/home/notes
+            tip: Mapped as lab. Click to stop syncing it here.
 ────
     Relays: 1 connected   {submenu}
         127.0.0.1:25873  |  Connected   {plain, disabled}

@@ -23,13 +23,13 @@ tooltip: Cordelia: memory: 1 conflict
     ────
         Add a Device  |  Copy the new machine's key first, then click here   {-> copy-add-device}
             tip: The menu copies the command and runs nothing. Run it in a terminal.
-────
-[ ] Home Memory   {-> home on}
-        runs: cordelia sync home on
-        tip: What Claude remembers outside any project. Click to sync it. Asks first.
-[x] ~/notes   {-> stop ~/notes}
-        runs: cordelia sync unmap /tmp/.tmpsj7fQs/home/notes
-        tip: Syncs as lab. Click to stop syncing it here.
+    Your Folders: 1   {submenu}
+    [ ] Home Memory   {-> home on}
+            runs: cordelia sync home on
+            tip: What Claude remembers outside any project. Click to sync it. Asks first.
+    [x] ~/notes   {-> stop ~/notes}
+            runs: cordelia sync unmap /tmp/.tmpsj7fQs/home/notes
+            tip: Syncs as lab. Click to stop syncing it here.
 ────
     Relays: 1 connected   {submenu}
         127.0.0.1:25873  |  Connected 1m · holds the latest change   {plain, disabled}
