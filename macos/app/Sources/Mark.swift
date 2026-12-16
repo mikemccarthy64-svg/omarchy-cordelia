@@ -10,11 +10,11 @@ import AppKit
 /// The name the menu tree gives this mark, beside the SF Symbol names.
 let MARK = "cordelia"
 
-// The shape on a 32-unit grid with y running down, as the SVG has it: eight
-// arcs for the outline (four lobes a side), a line for the fissure, and two
-// folds a side that curl inwards from where the lobes meet. At the back, one
-// arc of the lobes' radius, turned over, joins the two back lobes smoothly
-// where the fissure ends.
+// The shape on a 32-unit grid with y running down, as the SVG has it: six
+// arcs for the outline (two lobes a side at the front, and at the back one
+// wide arc a side from the lower fold to where the hemispheres meet, in a dip
+// at the fissure), a line for the fissure, and two folds a side that curl
+// inwards from where the lobes meet.
 private let GRID: CGFloat = 32
 private let STROKE: CGFloat = 2.5
 
@@ -22,8 +22,7 @@ private struct Lobe {
     let centre: CGPoint
     let radius: CGFloat
     let from, to: CGPoint
-    /// Each lobe turns clockwise; the arc that joins the two back lobes
-    /// turns the other way.
+    /// Each arc turns clockwise.
     var clockwise = true
 }
 
@@ -33,23 +32,17 @@ private let OUTLINE: [Lobe] = [
          from: CGPoint(x: 16, y: 6.444), to: CGPoint(x: 25.297, y: 8.766)),
     Lobe(centre: CGPoint(x: 24.1, y: 13), radius: 4.4,
          from: CGPoint(x: 25.297, y: 8.766), to: CGPoint(x: 27.01, y: 16.3)),
-    Lobe(centre: CGPoint(x: 24.1, y: 19.6), radius: 4.4,
-         from: CGPoint(x: 27.01, y: 16.3), to: CGPoint(x: 25.3, y: 23.833)),
-    Lobe(centre: CGPoint(x: 20.4, y: 23.8), radius: 4.9,
-         from: CGPoint(x: 25.3, y: 23.833), to: CGPoint(x: 18.2, y: 28.178)),
-    Lobe(centre: CGPoint(x: 16, y: 32.557), radius: 4.9,
-         from: CGPoint(x: 18.2, y: 28.178), to: CGPoint(x: 13.8, y: 28.178), clockwise: false),
-    Lobe(centre: CGPoint(x: 11.6, y: 23.8), radius: 4.9,
-         from: CGPoint(x: 13.8, y: 28.178), to: CGPoint(x: 6.7, y: 23.833)),
-    Lobe(centre: CGPoint(x: 7.9, y: 19.6), radius: 4.4,
-         from: CGPoint(x: 6.7, y: 23.833), to: CGPoint(x: 4.99, y: 16.3)),
+    Lobe(centre: CGPoint(x: 19.025, y: 16.794), radius: 8,
+         from: CGPoint(x: 27.01, y: 16.3), to: CGPoint(x: 16, y: 24.2)),
+    Lobe(centre: CGPoint(x: 12.975, y: 16.794), radius: 8,
+         from: CGPoint(x: 16, y: 24.2), to: CGPoint(x: 4.99, y: 16.3)),
     Lobe(centre: CGPoint(x: 7.9, y: 13), radius: 4.4,
          from: CGPoint(x: 4.99, y: 16.3), to: CGPoint(x: 6.703, y: 8.766)),
     Lobe(centre: CGPoint(x: 11.6, y: 8.6), radius: 4.9,
          from: CGPoint(x: 6.703, y: 8.766), to: CGPoint(x: 16, y: 6.444)),
 ]
 
-private let FISSURE = (CGPoint(x: 16, y: 6.444), CGPoint(x: 16, y: 27.657))
+private let FISSURE = (CGPoint(x: 16, y: 6.444), CGPoint(x: 16, y: 24.2))
 
 /// The folds of the left side, as cubic curves: start, two controls, end. The
 /// right side is their mirror image.
