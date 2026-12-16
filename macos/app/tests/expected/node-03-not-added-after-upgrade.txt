@@ -23,14 +23,14 @@ tooltip: Cordelia: memory: not added yet
             tip: Click to copy the command
         This Device's Key  |  cordelia_pk1d9jx7c…5m35kh · for add-device there   {-> copy-key}
             tip: Click to copy this device's key
-────
-    This device sends nothing. These stay on this machine.   {info, disabled}
-[ ] Home Memory   {-> home on}
-        runs: cordelia sync home on
-        tip: What Claude remembers outside any project. Click to sync it. Asks first.
-[x] ~/work/lab   {-> stop ~/work/lab}
-        runs: cordelia sync unmap /tmp/.tmppKCNpQ/home/work/lab
-        tip: Mapped as lab. Click to stop syncing it here.
+    Your Folders: 1   {submenu}
+        This device sends nothing. These stay on this machine.   {info, disabled}
+    [ ] Home Memory   {-> home on}
+            runs: cordelia sync home on
+            tip: What Claude remembers outside any project. Click to sync it. Asks first.
+    [x] ~/work/lab   {-> stop ~/work/lab}
+            runs: cordelia sync unmap /tmp/.tmppKCNpQ/home/work/lab
+            tip: Mapped as lab. Click to stop syncing it here.
 ────
     Relays: none connected   {urgent, submenu}
         No relay connected. Changes wait here until one is.   {info, disabled}

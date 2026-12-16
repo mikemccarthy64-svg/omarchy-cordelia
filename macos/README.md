@@ -12,7 +12,7 @@ The macOS twin of the Omarchy panel: a small native app that puts one icon in th
 - **N messages wait for you** comes next, while any do. Click it to open a terminal that runs `cordelia msg log`, where you read them and say whether to mark them read. The menu marks nothing itself: what it could do, an agent running as you could do too, so a person reads at a terminal.
 - **Conflicts to Merge** and **Folders Stopped Syncing** come after that, and only when something needs you. Click a conflict to open it. For the folders, turn on the ones you want to keep, then *I Have Seen This* puts the notice away.
 
-The rest is in the order of what matters most: your devices, then what syncs, then the relays.
+The rest is in the order of what matters most: your devices, then your folders, then the relays.
 
 - **Your Devices** are the devices under your recovery phrase, as the node lists them: those of the last change and those added since.
   - Only this device's own row can be clicked. It copies this device's key, which another machine needs to add it or to be added from it.
@@ -21,8 +21,8 @@ The rest is in the order of what matters most: your devices, then what syncs, th
   - A device with no recovery phrase yet shows three ways on, each a command to copy: `cordelia phrase` (only if you have never made a phrase), `cordelia accept <key>` (after `add-device` on a machine that has the phrase), and `cordelia recover` (if you lost every device; do not make a new phrase first).
   - What the node has to tell you is listed, with *Clear These Notices*, which copies `cordelia devices --clear`.
   - The menu runs none of these commands. Each asks at a terminal, so the menu copies it.
-- **What syncs:** home memory first, then each folder that syncs, ticked. Click one to stop syncing it here; it asks first. Only mapped folders sync. Hover over one to see the name it syncs under, or why it did not sync. What waits to be sent is the last line.
-- **Sync Another Folder** lists:
+- **Your Folders** is a submenu with what syncs: home memory first, then each folder that syncs, ticked. Click one to stop syncing it here; it asks first. Only mapped folders sync. Hover over one to see the name it syncs under, or why it did not sync. What waits to be sent comes after the folders. The submenu's title is red when any of them has an error.
+- **Sync Another Folder**, the last row in Your Folders, lists:
   - folders Claude Code has memory for that the node says it can map. Starting one asks first;
   - a folder that needs a name from you: a click copies the command;
   - names your other devices sync. Click one to copy the command to sync it to a folder here;

@@ -444,21 +444,23 @@ func buildMenu(_ m: Model, config: Config, home: String, cliVersion: String = ""
         rows.append(Row(title: m.noPhrase || count == 0 ? "Your Devices" : "Your Devices: \(count)", children: devices))
     }
 
-    // ── What syncs: home memory first, then each folder, then what waits to be sent ──
+    // ── Your Folders, after Your Devices: home memory first, then each folder,
+    // then what waits to be sent, and Sync Another Folder in the same submenu.
+    // The title is red when any of them has an error, so a fault is not hidden.
     if m.syncOn {
-        rows.append(.line)
+        var folders: [Row] = []
         if m.staysHere && !m.projects.isEmpty {
-            rows.append(note("This device sends nothing. These stay on this machine."))
+            folders.append(note("This device sends nothing. These stay on this machine."))
         }
         if m.projects.isEmpty && !m.home {
-            rows.append(Row(title: "Nothing syncs yet", tone: .info))
+            folders.append(Row(title: "Nothing syncs yet", tone: .info))
         }
         if m.home {
-            rows.append(Row(title: "Home Memory", checked: true, act: .home(on: false),
+            folders.append(Row(title: "Home Memory", checked: true, act: .home(on: false),
                             tip: whole(homeSays(m)) + " Click to stop syncing it here.",
                             tone: m.homeEntry?.error == nil ? .normal : .urgent))
         } else if !onNever(never, name: "~", home: home) {
-            rows.append(Row(title: "Home Memory", checked: false, act: .home(on: true),
+            folders.append(Row(title: "Home Memory", checked: false, act: .home(on: true),
                             tip: whole(homeSays(m)) + " Click to sync it. Asks first."))
         }
         for p in m.projects {
@@ -466,13 +468,13 @@ func buildMenu(_ m: Model, config: Config, home: String, cliVersion: String = ""
             let says = folderSays(p)
             let how = !says.isEmpty ? says : (m.staysHere ? "Mapped as " : "Syncs as ") + plain(p.name)
             let folder = m.mappings.last { $0.name == p.name }?.folder ?? ""
-            rows.append(Row(title: title, checked: true,
+            folders.append(Row(title: title, checked: true,
                             act: .stop(target: folder.isEmpty ? p.name : folder, title: title),
                             tip: whole(how) + " Click to stop syncing it here.",
                             tone: p.error == nil ? .normal : .urgent))
         }
         if m.waiting > 0 {
-            rows.append(Row(title: "Waiting to send: \(m.waiting)", tone: .info))
+            folders.append(Row(title: "Waiting to send: \(m.waiting)", tone: .info))
         }
 
         // ── Turning more on: found here, and on the other devices ──
@@ -507,8 +509,13 @@ func buildMenu(_ m: Model, config: Config, home: String, cliVersion: String = ""
                 if !more.isEmpty { more.append(.line) }
                 more.append(Row(title: "\(hidden) on your never-sync list, not shown", tone: .info))
             }
-            rows.append(Row(title: "Sync Another Folder", children: more))
+            folders.append(.line)
+            folders.append(Row(title: "Sync Another Folder", children: more))
         }
+        let syncing = m.projects.count + (m.home ? 1 : 0)
+        let fault = m.projects.contains { $0.error != nil } || (m.home && m.homeEntry?.error != nil)
+        rows.append(Row(title: syncing == 0 ? "Your Folders" : "Your Folders: \(syncing)",
+                        tone: fault ? .urgent : .normal, children: folders))
     }
 
     // ── Relays ──

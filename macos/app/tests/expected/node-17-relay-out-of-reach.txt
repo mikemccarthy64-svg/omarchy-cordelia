@@ -19,10 +19,10 @@ tooltip: Cordelia: memory: 1 device added, not yet cleared
     ────
         Add a Device  |  Copy the new machine's key first, then click here   {-> copy-add-device}
             tip: The menu copies the command and runs nothing. Run it in a terminal.
-────
-[x] Home Memory   {-> home off}
-        runs: cordelia sync home off
-        tip: What Claude remembers outside any project. Click to stop syncing it here.
+    Your Folders: 1   {submenu}
+    [x] Home Memory   {-> home off}
+            runs: cordelia sync home off
+            tip: What Claude remembers outside any project. Click to stop syncing it here.
 ────
     Relays: none connected   {urgent, submenu}
         No relay connected. Changes wait here until one is.   {info, disabled}
