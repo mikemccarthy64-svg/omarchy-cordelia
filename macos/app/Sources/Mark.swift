@@ -32,17 +32,17 @@ private let OUTLINE: [Lobe] = [
          from: CGPoint(x: 16, y: 6.444), to: CGPoint(x: 25.297, y: 8.766)),
     Lobe(centre: CGPoint(x: 24.1, y: 13), radius: 4.4,
          from: CGPoint(x: 25.297, y: 8.766), to: CGPoint(x: 27.01, y: 16.3)),
-    Lobe(centre: CGPoint(x: 19.025, y: 16.794), radius: 8,
-         from: CGPoint(x: 27.01, y: 16.3), to: CGPoint(x: 16, y: 24.2)),
-    Lobe(centre: CGPoint(x: 12.975, y: 16.794), radius: 8,
-         from: CGPoint(x: 16, y: 24.2), to: CGPoint(x: 4.99, y: 16.3)),
+    Lobe(centre: CGPoint(x: 20.326, y: 19.358), radius: 7.35,
+         from: CGPoint(x: 27.01, y: 16.3), to: CGPoint(x: 16, y: 25.3)),
+    Lobe(centre: CGPoint(x: 11.674, y: 19.358), radius: 7.35,
+         from: CGPoint(x: 16, y: 25.3), to: CGPoint(x: 4.99, y: 16.3)),
     Lobe(centre: CGPoint(x: 7.9, y: 13), radius: 4.4,
          from: CGPoint(x: 4.99, y: 16.3), to: CGPoint(x: 6.703, y: 8.766)),
     Lobe(centre: CGPoint(x: 11.6, y: 8.6), radius: 4.9,
          from: CGPoint(x: 6.703, y: 8.766), to: CGPoint(x: 16, y: 6.444)),
 ]
 
-private let FISSURE = (CGPoint(x: 16, y: 6.444), CGPoint(x: 16, y: 24.2))
+private let FISSURE = (CGPoint(x: 16, y: 6.444), CGPoint(x: 16, y: 25.3))
 
 /// The folds of the left side, as cubic curves: start, two controls, end. The
 /// right side is their mirror image.
