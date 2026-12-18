@@ -12,7 +12,7 @@ private final class Boxed {
 
 final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotificationCenterDelegate {
     private let home = NSHomeDirectory()
-    private let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
+    private let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
     private let menu = NSMenu()
     private var timer: Timer?
     private var cliVersion = ""
@@ -67,19 +67,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUser
 
     private func draw(_ tree: MenuTree) {
         guard let button = item.button else { return }
-        // Cordelia's own mark while memory is in step, and an SF Symbol for the passing states.
-        let image = tree.symbol == MARK ? cordeliaMarkImage()
-            : NSImage(systemSymbolName: tree.symbol, accessibilityDescription: "Cordelia") ?? cordeliaMarkImage()
-        // Red is highlighted. Amber is the alert in outline, and is not: it
-        // is drawn as the bar draws any other item.
-        if tree.urgent, let red = image.withSymbolConfiguration(.init(paletteColors: [.systemRed])) {
-            red.isTemplate = false
-            button.image = red
-        } else {
+        // Cordelia's own mark always. A level or a passing state is a sign at
+        // its corner, never in its place.
+        if tree.symbol == MARK {
             // Messages wait for the person: a speech bubble at the mark's corner.
-            let shown = tree.bubble ? withBubble(image) : image
-            shown.isTemplate = true
-            button.image = shown
+            button.image = tree.bubble ? withBubble(cordeliaMarkImage()) : cordeliaMarkImage()
+        } else if tree.urgent {
+            // Red is highlighted: the sign in red, and the mark in the bar's
+            // own colour, which a coloured image must be given.
+            var ink = NSColor.black
+            button.effectiveAppearance.performAsCurrentDrawingAppearance {
+                ink = NSColor.labelColor.usingColorSpace(.sRGB) ?? .black
+            }
+            button.image = withSign(tree.symbol, colour: .systemRed, markColour: ink, large: true)
+        } else {
+            // Amber and the passing states are drawn as the bar draws any other item.
+            button.image = withSign(tree.symbol, large: tree.amber)
         }
         button.appearsDisabled = tree.dimmed
         button.toolTip = tree.tooltip

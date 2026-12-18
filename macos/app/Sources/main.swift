@@ -13,7 +13,8 @@
 //   Cordelia --login-item on|off|status   open this app at login, or not
 //   Cordelia --make-iconset DIR    write the app icon's PNGs (used by build.sh)
 //   Cordelia --make-menubar-image FILE   write the menu bar mark as a PNG, enlarged, to look at
-//                                        (--bubble: with the speech bubble of messages waiting)
+//                                        (--bubble: with the speech bubble of messages waiting;
+//                                         --sign red|amber|syncing|offline: with that sign)
 //   Cordelia --version
 
 import AppKit
@@ -92,7 +93,7 @@ if let dir = option("--make-iconset") {
 }
 
 if let file = option("--make-menubar-image") {
-    exit(writeMenuBarImage(file, bubble: arguments.contains("--bubble")) ? 0 : 1)
+    exit(writeMenuBarImage(file, bubble: arguments.contains("--bubble"), sign: option("--sign")) ? 0 : 1)
 }
 
 let app = NSApplication.shared
