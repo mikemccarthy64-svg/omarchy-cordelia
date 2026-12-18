@@ -12,7 +12,7 @@ private final class Boxed {
 
 final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotificationCenterDelegate {
     private let home = NSHomeDirectory()
-    private let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
+    private let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
     private let menu = NSMenu()
     private var timer: Timer?
     private var cliVersion = ""
@@ -79,10 +79,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUser
             button.effectiveAppearance.performAsCurrentDrawingAppearance {
                 ink = NSColor.labelColor.usingColorSpace(.sRGB) ?? .black
             }
-            button.image = withSign(tree.symbol, colour: .systemRed, markColour: ink)
+            button.image = withSign(tree.symbol, colour: .systemRed, markColour: ink, large: true)
         } else {
             // Amber and the passing states are drawn as the bar draws any other item.
-            button.image = withSign(tree.symbol)
+            button.image = withSign(tree.symbol, large: tree.amber)
         }
         button.appearsDisabled = tree.dimmed
         button.toolTip = tree.tooltip
