@@ -142,7 +142,7 @@ struct MenuTree {
     var symbol: String
     /// Red: drawn in red, as the menu bar draws what needs a person.
     var urgent: Bool
-    /// Amber: the alert in outline, and not highlighted.
+    /// Amber: the alert in outline at the mark's corner, and not highlighted.
     var amber: Bool
     /// Drawn dimmed, as an inactive menu bar item is: nothing is being passed on.
     var dimmed: Bool
@@ -152,10 +152,9 @@ struct MenuTree {
     var rows: [Row]
 }
 
-/// The image the icon is drawn from: the level where one holds, and the
-/// state the node reports where none does. Cordelia's own mark (Mark.swift)
-/// where the panel shows its brain, and an SF Symbol for a level and for the
-/// passing states. The panel uses Nerd Font glyphs; these are their
+/// The sign drawn at the corner of Cordelia's mark (Mark.swift): the level
+/// where one holds, and the state the node reports where none does. With no
+/// sign the mark shows alone. The panel uses Nerd Font glyphs; these are their
 /// equivalents.
 let SYMBOLS: [String: String] = [
     "red": "exclamationmark.triangle.fill",
@@ -254,7 +253,7 @@ func buildMenu(_ m: Model, config: Config, home: String, cliVersion: String = ""
                  urgent: red,
                  amber: amber,
                  dimmed: !red && !amber && ["off", "stopped", "offline", "uninitialised"].contains(m.state),
-                 // As the panel: on the mark only, never on a state's symbol.
+                 // As the panel: only where no sign shows at the mark's corner.
                  bubble: m.unreadForYou > 0 && SYMBOLS[sign] == nil,
                  tooltip: (m.summary.isEmpty ? "Cordelia" : "Cordelia: " + plain(m.summary))
                      + (m.unreadForYou > 0 ? ". " + forYou(m.unreadForYou) : ""),

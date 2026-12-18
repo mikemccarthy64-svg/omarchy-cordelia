@@ -122,9 +122,49 @@ func withBubble(_ mark: NSImage) -> NSImage {
     return image
 }
 
+/// The mark with a sign at its lower right corner: a level, or a state that
+/// passes (`SYMBOLS` in MenuTree.swift). The mark always stays. A sign drawn in
+/// its place read as Cordelia gone from the bar (strategy #12, 18 December
+/// 2026). The mark draws smaller and a clear ring keeps the two apart, as with
+/// the bubble. With a `colour` the sign is drawn in it, the mark in
+/// `markColour`, and the image is not a template: that is red. Without one it
+/// is a template, and the bar tints it.
+func withSign(_ symbol: String, points: CGFloat = 18, colour: NSColor? = nil,
+              markColour: NSColor = .black) -> NSImage {
+    var config = NSImage.SymbolConfiguration(pointSize: points * 0.5, weight: .bold)
+    // A palette of one colour paints the "!" too, and it is lost: it is white on the sign.
+    if let colour = colour { config = config.applying(.init(paletteColors: [.white, colour])) }
+    let sign = NSImage(systemSymbolName: symbol, accessibilityDescription: nil)?
+        .withSymbolConfiguration(config)
+    let image = NSImage(size: NSSize(width: points, height: points), flipped: false) { rect in
+        markColour.setStroke()
+        strokeCordeliaMark(in: NSRect(x: 0, y: rect.height * 0.2, width: rect.width * 0.8,
+                                      height: rect.height * 0.8), weight: 2.75)
+        let side = rect.width * 0.52
+        let corner = NSRect(x: rect.width - side, y: 0, width: side, height: side)
+        NSGraphicsContext.current?.compositingOperation = .clear
+        NSBezierPath(ovalIn: corner.insetBy(dx: -side * 0.1, dy: -side * 0.1)).fill()
+        NSGraphicsContext.current?.compositingOperation = .sourceOver
+        if let sign = sign { sign.draw(in: fitted(sign.size, in: corner)) }
+        return true
+    }
+    image.isTemplate = colour == nil
+    image.accessibilityDescription = "Cordelia"
+    return image
+}
+
+/// `size` scaled to fit in `box`, centred, its shape kept: a symbol is rarely square.
+private func fitted(_ size: NSSize, in box: NSRect) -> NSRect {
+    guard size.width > 0, size.height > 0 else { return box }
+    let scale = min(box.width / size.width, box.height / size.height)
+    let w = size.width * scale, h = size.height * scale
+    return NSRect(x: box.midX - w / 2, y: box.midY - h / 2, width: w, height: h)
+}
+
 /// Writes the menu bar image as a PNG at `scale` times its size, black on
-/// clear, to look at it (`Cordelia --make-menubar-image FILE [--bubble]`).
-func writeMenuBarImage(_ file: String, scale: Int = 8, bubble: Bool = false) -> Bool {
+/// clear (a red sign in red), to look at it
+/// (`Cordelia --make-menubar-image FILE [--bubble | --sign red|amber|syncing|offline]`).
+func writeMenuBarImage(_ file: String, scale: Int = 8, bubble: Bool = false, sign: String? = nil) -> Bool {
     let points: CGFloat = 18
     let px = Int(points) * scale
     guard let rep = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: px, pixelsHigh: px,
@@ -133,7 +173,10 @@ func writeMenuBarImage(_ file: String, scale: Int = 8, bubble: Bool = false) -> 
           let context = NSGraphicsContext(bitmapImageRep: rep) else { return false }
     NSGraphicsContext.saveGraphicsState()
     NSGraphicsContext.current = context
-    if bubble {
+    if let sign = sign, let symbol = SYMBOLS[sign] {
+        withSign(symbol, points: CGFloat(px), colour: sign == "red" ? .systemRed : nil)
+            .draw(in: NSRect(x: 0, y: 0, width: px, height: px))
+    } else if bubble {
         withBubble(cordeliaMarkImage(points: CGFloat(px))).draw(in: NSRect(x: 0, y: 0, width: px, height: px))
     } else {
         NSColor.black.setStroke()
