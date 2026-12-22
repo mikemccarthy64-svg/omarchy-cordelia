@@ -94,6 +94,9 @@ refreshes, Tab moves to the next panel, Esc closes.
 **On a Mac:** a native menu bar app, in [`macos/`](macos/README.md). It is
 behind this panel, and is brought up to it next.
 
+**On Ubuntu:** the Mac menu in the GNOME top bar, as a GNOME Shell extension,
+in [`gnome/`](gnome/README.md).
+
 **In Waybar:** `cordelia status --waybar` prints text, so it keeps a Nerd Font
 glyph for every state: a brain where this panel draws the mark.
 

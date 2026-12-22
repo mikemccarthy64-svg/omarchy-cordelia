@@ -1,0 +1,8 @@
+{
+  "uuid": "cordelia@seeddrill.ai",
+  "name": "Cordelia",
+  "description": "Your AI agent's memory, in step across your machines. One icon that says whether memory is in step, and a menu to manage it.",
+  "shell-version": ["46"],
+  "version-name": "0.1.0",
+  "url": "https://github.com/seed-drill/omarchy-cordelia"
+}
