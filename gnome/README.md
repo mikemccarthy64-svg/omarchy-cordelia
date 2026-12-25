@@ -9,8 +9,8 @@ It is tested on Ubuntu 24.04 (GNOME Shell 46) and Ubuntu 26.04 (GNOME Shell 50),
 Needs Cordelia `v0.2.0-alpha.9` or later. There is nothing to build, and no package to install.
 
 ```bash
-git clone https://github.com/seed-drill/omarchy-cordelia.git ~/omarchy-cordelia
-~/omarchy-cordelia/gnome/install.sh
+git clone https://github.com/seed-drill/cordelia-menu.git ~/cordelia-menu
+~/cordelia-menu/gnome/install.sh
 ```
 
 Then log out and in again: GNOME reads its extensions at login.
