@@ -235,7 +235,7 @@ func bytes(_ n: Int) -> String {
 /// Whether `cordelia stats` may be run: only beside a running node of the
 /// command's own version, on a person's device. It opens the database itself.
 func maySize(_ m: Model) -> Bool {
-    m.running && !m.version.isEmpty && m.nodeVersion == m.version && m.role == "personal"
+    m.running && m.state != "busy" && !m.version.isEmpty && m.nodeVersion == m.version && m.role == "personal"
 }
 
 /// How much memory this device stores, as the first line says it while
@@ -335,6 +335,9 @@ func buildMenu(_ m: Model, config: Config, home: String, cliVersion: String = ""
                            + "Click to open Login Items, then switch “cordelia” on.",
                         tone: .urgent))
     }
+    // A node that runs and was too busy to answer in time: there is nothing to
+    // start, and the menu asks again by itself.
+    if m.state == "busy" { return tree(rows) }
     if !m.running {
         rows.append(.line)
         rows.append(Row(title: "Start Cordelia", act: .startNode,

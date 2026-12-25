@@ -47,8 +47,12 @@ Item {
   // does not show it.
   readonly property var notes: status.notes instanceof Array ? status.notes : []
   readonly property bool installed: loaded && state !== "uninitialised"
-  readonly property bool running: status.running === true
-  // Asked, and not running. A node that was not asked is neither.
+  // A node that is slow (Cordelia 0.2.0-alpha.30 and later) did not answer in
+  // time, whether it said that it runs or not: what it did not say is not
+  // shown, so sync is not drawn as off. Its state is `busy`, with no level.
+  readonly property bool running: status.running === true && status.slow !== true
+  // Asked, and not running. A node that was not asked is neither, and so is
+  // one that is slow.
   readonly property bool nodeStopped: status.running === false
   readonly property string role: String(status.role || "")
   // The command's version and the running node's. A node goes on running the
@@ -240,7 +244,7 @@ Item {
   // command: never beside a node of another version, or with none running.
   // Where it is not run, no sizes are shown.
   function readStats() {
-    var same = status.running === true && typeof status.version === "string" && status.version !== ""
+    var same = running && typeof status.version === "string" && status.version !== ""
       && status.node_version === status.version
     if (!same) {
       stats = null
