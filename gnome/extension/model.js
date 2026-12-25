@@ -3,7 +3,7 @@
 // in the tests.
 
 /// The commit of the Mac menu that this one matches. See the README, "Keeping in step".
-export const TRACKS = 'd52c92a';
+export const TRACKS = 'ddfc5e5';
 
 // ── Settings ─────────────────────────────────────────────────────────────
 
@@ -79,7 +79,7 @@ export function model(status, home) {
     // version it was started as until it is restarted.
     m.version = string(st.version);
     m.nodeVersion = string(st.node_version);
-    m.otherVersion = m.running && m.version !== '' && m.nodeVersion !== m.version;
+    m.otherVersion = m.running && m.state !== 'busy' && m.version !== '' && m.nodeVersion !== m.version;
 
     m.syncOn = s.enabled === true;
     m.mappings = records(s.mappings).map(r => ({folder: string(r.folder), name: string(r.name)}));

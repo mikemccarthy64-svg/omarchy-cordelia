@@ -2,7 +2,7 @@
 
 The Mac menu, for the top bar of Ubuntu's desktop: a GNOME Shell extension with one icon that says whether memory is in step, and a menu to manage it. It has the Mac menu's rows, in the same order and the same words. [`macos/README.md`](../macos/README.md) says what each row shows.
 
-It is tested on Ubuntu 24.04, with GNOME Shell 46 on Wayland. `metadata.json` names that version only. Other versions are not tested.
+It is tested on Ubuntu 24.04 (GNOME Shell 46) and Ubuntu 26.04 (GNOME Shell 50), on Wayland. `metadata.json` names those two versions, and GNOME does not load it in another.
 
 ## Install
 
@@ -19,7 +19,7 @@ To update, `git pull`, run `install.sh` again, and log out and in. To remove it,
 
 ## What differs from the Mac menu
 
-- **The signs** are beside the mark, not at its corner, and come from your icon theme. A red warning triangle is for what to act on now, and the same triangle in the bar's own colour is for what to know of. An envelope says that messages wait for you.
+- **The dot does not go round** while memory syncs. It stands at another place on the ring, so that the shell has nothing to draw again.
 - **The second line of a row** says what the Mac menu says when you hover over it. The top bar has no tooltips. A long line is wrapped, not cut.
 - **A question names the folder in its text**, not in its title, because GNOME cuts a long title.
 - **Show log** follows the systemd journal (`journalctl --user --unit cordelia`), and **Start Cordelia** runs `systemctl --user start cordelia`.
@@ -54,6 +54,7 @@ git diff <TRACKS>..HEAD -- macos/app/Sources
 | `extension/model.js` | `Model.swift` |
 | `extension/menuTree.js` | `MenuTree.swift` |
 | `extension/actions.js` | `Actions.swift` |
+| `extension/mark.js` | `Mark.swift` |
 | `extension/extension.js` | `App.swift`: draws the rows, with no logic of its own |
 
 If the node comes to give the menu as data (`cordelia menu --json`, seed-drill/cordelia-node#50), `model.js` and `menuTree.js` can go. `extension.js` draws rows, and does not mind who built them.

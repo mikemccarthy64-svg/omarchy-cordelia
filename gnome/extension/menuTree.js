@@ -138,7 +138,7 @@ function forYou(n) {
 /// Whether `cordelia stats` may be run: only beside a running node of the
 /// command's own version, on a person's device. It opens the database itself.
 export function maySize(m) {
-    return m.running && m.version !== '' && m.nodeVersion === m.version && m.role === 'personal';
+    return m.running && m.state !== 'busy' && m.version !== '' && m.nodeVersion === m.version && m.role === 'personal';
 }
 
 /// How much memory this device stores, as the first line says it while memory
@@ -184,6 +184,10 @@ export function buildMenu(m, {config, home, storedBytes = null, now = Date.now()
         rows.push({title: `Never-sync, but syncing: ${v}`, tone: 'urgent'});
     if (config.broken)
         rows.push({title: "menubar.json can't be read: everything counts as never-sync", tone: 'urgent'});
+    // A node that runs and was too busy to answer in time: there is nothing to
+    // start, and the menu asks again by itself.
+    if (m.state === 'busy')
+        return tree(rows);
     if (!m.running) {
         rows.push(LINE, {
             title: 'Start Cordelia', act: {type: 'start-node'},

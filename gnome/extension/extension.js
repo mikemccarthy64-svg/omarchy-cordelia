@@ -15,7 +15,8 @@ import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 
 import {Actions} from './actions.js';
-import {MARK, buildMenu, enabled, maySize} from './menuTree.js';
+import {markState, markSvg} from './mark.js';
+import {buildMenu, enabled, maySize} from './menuTree.js';
 import {model} from './model.js';
 
 const REFRESH_SECONDS = 10;
@@ -30,9 +31,6 @@ const ICONS = {
     'envelope.badge': 'mail-unread-symbolic',
     'arrow.triangle.2.circlepath': 'emblem-synchronizing-symbolic',
     'person.2.fill': 'system-users-symbolic',
-    'exclamationmark.triangle': 'dialog-warning-symbolic',
-    'exclamationmark.triangle.fill': 'dialog-warning-symbolic',
-    'icloud.slash': 'network-offline-symbolic',
 };
 
 const Indicator = GObject.registerClass(
@@ -43,29 +41,15 @@ class CordeliaIndicator extends PanelMenu.Button {
             version: extension.metadata['version-name'],
             changed: () => this._refresh(),
         });
-        this._drawing = '';
+        this._state = null;
+        this._drawn = '';
         this._shown = '';
         this._open = null;
         this._asked = 0;
 
-        const box = new St.BoxLayout({style_class: 'panel-status-indicators-box'});
         this._mark = new St.Icon({style_class: 'system-status-icon'});
-        this._sign = new St.Icon({style_class: 'system-status-icon cordelia-sign', visible: false});
-        box.add_child(this._mark);
-        box.add_child(this._sign);
-        this.add_child(box);
-        this._mark.connect('style-changed', () => this._colourMark());
-
-        const file = extension.dir.get_child('cordelia-mark.svg');
-        file.load_contents_async(null, (_, result) => {
-            try {
-                this._drawing = new TextDecoder().decode(file.load_contents_finish(result)[1]);
-            } catch (e) {
-                console.warn(`Cordelia: the mark could not be read: ${e.message}`);
-            }
-            if (!this._actions.stopped)
-                this._colourMark();
-        });
+        this.add_child(this._mark);
+        this._mark.connect('style-changed', () => this._drawMark());
 
         this.menu.connect('open-state-changed', (_, open) => {
             if (open)
@@ -99,15 +83,9 @@ class CordeliaIndicator extends PanelMenu.Button {
     }
 
     _draw(tree) {
-        const sign = tree.symbol !== MARK ? tree.symbol : tree.bubble ? 'envelope.badge' : null;
-        this._sign.visible = sign !== null;
-        if (sign)
-            this._sign.icon_name = ICONS[sign];
-        if (tree.urgent)
-            this._sign.add_style_class_name('cordelia-urgent');
-        else
-            this._sign.remove_style_class_name('cordelia-urgent');
-        this._mark.opacity = this._sign.opacity = tree.dimmed ? DIMMED : 255;
+        this._state = markState(tree);
+        this._drawMark();
+        this._mark.opacity = tree.dimmed ? DIMMED : 255;
         this.accessible_name = tree.tooltip;
 
         // The rows are drawn again only where they changed, and never under a
@@ -121,17 +99,15 @@ class CordeliaIndicator extends PanelMenu.Button {
         this._addRows(this.menu, tree.rows, 0);
     }
 
-    /// The mark is stroked in currentColor. It is given the bar's own colour in
-    /// that word's place, as Mark.qml gives it.
-    _colourMark() {
-        if (!this._drawing || !this._mark.get_stage())
+    /// The ring is in the bar's own colour. It is drawn again only where the
+    /// state or that colour changed.
+    _drawMark() {
+        if (!this._state || !this._mark.get_stage())
             return;
-        const c = this._mark.get_theme_node().get_foreground_color();
-        const hex = `#${[c.red, c.green, c.blue].map(v => v.toString(16).padStart(2, '0')).join('')}`;
-        if (hex === this._colour)
+        const svg = markSvg(this._state, this._mark.get_theme_node().get_foreground_color());
+        if (svg === this._drawn)
             return;
-        this._colour = hex;
-        const svg = this._drawing.replaceAll('currentColor', hex);
+        this._drawn = svg;
         this._mark.gicon = Gio.BytesIcon.new(new GLib.Bytes(new TextEncoder().encode(svg)));
     }
 

@@ -9,7 +9,7 @@ DEST="${XDG_DATA_HOME:-${HOME:?}/.local/share}/gnome-shell/extensions/$UUID"
 command -v gnome-extensions > /dev/null || { echo "This needs GNOME Shell." >&2; exit 1; }
 rm -rf "$DEST"
 mkdir -p "$DEST"
-cp extension/* ../assets/cordelia-mark.svg "$DEST/"
+cp extension/* "$DEST/"
 
 # GNOME Shell reads its extensions when you log in. Until then it does not know
 # a new one, and `gnome-extensions enable` refuses it, so it is put on the list
