@@ -25,6 +25,7 @@ To update, `git pull`, run `install.sh` again, and log out and in. To remove it,
 - **Show log** follows the systemd journal (`journalctl --user --unit cordelia`), and **Start Cordelia** runs `systemctl --user start cordelia`.
 - **No Quit row:** an extension is switched off, not quit.
 - **No row for Login Items**, which are part of macOS.
+- **No Messages window and no page of messages.** The settings `messages_window` and `messages_markdown` do nothing here. The row opens a terminal.
 - **About has no release notes.** The Mac's button shows them in a window. Here they are on the [releases page](https://github.com/seed-drill/cordelia-node/releases).
 - **No log of clicks.** Each action shows a notification, as on the Mac.
 
@@ -68,4 +69,4 @@ The menu is built as data before it is drawn, so it can be checked without a scr
 gnome/tests/run.sh
 ```
 
-There are no fixtures here. The test reads the Mac app's saved statuses and expected menus, in `macos/app/tests`, and builds the same menus. The few words that differ on purpose are listed at the top of `run.sh`. So a change to the Mac menu fails here until it is ported. Two cases are skipped: they are about Login Items.
+There are no fixtures here. The test reads the Mac app's saved statuses and expected menus, in `macos/app/tests`, and builds the same menus. The few words that differ on purpose are listed at the top of `run.sh`. So a change to the Mac menu fails here until it is ported. Four cases are skipped, for what the Mac menu alone has: two about Login Items, and two about its settings for messages.

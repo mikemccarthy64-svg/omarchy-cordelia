@@ -15,8 +15,9 @@ here() {
         -e 's/{-> show-log [^}]*}/{-> show-log}/' \
         -e '/^    Quit Cordelia Menu /,+1d' "$1"
 }
-# These are about macOS Login Items, which has no counterpart here.
-skipped=" agent-off stopped-agent-off "
+# These are about what the Mac menu alone has: macOS Login Items, and the two
+# settings that show messages in a window or as a page.
+skipped=" agent-off stopped-agent-off messages-markdown messages-window "
 
 fail=0; n=0
 check() {   # a case's name, and what was printed for it
