@@ -18,7 +18,7 @@ import * as ModalDialog from 'resource:///org/gnome/shell/ui/modalDialog.js';
 import {addDeviceCommand, command} from './menuTree.js';
 import {cut, integer, label, onNever, parseConfig} from './model.js';
 
-const TAGLINE = "Your AI agent's memory, in step across your machines.";
+const TAGLINE = "Keeps your AI agent's memory the same on all your computers.";
 
 /// The terminals to try, in order, each with what comes before the command.
 const TERMINALS = [
@@ -308,7 +308,8 @@ export class Actions {
             return;
         const node = r.code === 0 ? r.out.trim().split(/\s+/).at(-1) : '';
         this._show('Cordelia', [
-            node ? `Version ${node}` : 'cordelia not found', TAGLINE, `menu ${this._version}`, 'seeddrill.ai',
+            node ? `Version ${node} · Menu ${this._version}` : `Menu ${this._version} · cordelia not found`,
+            TAGLINE, 'seeddrill.ai',
         ].join('\n'), answer => [
             {label: 'Close', key: Clutter.KEY_Escape, default: true, action: () => answer(false)},
         ], () => {});

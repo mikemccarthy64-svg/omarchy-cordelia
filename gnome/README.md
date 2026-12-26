@@ -25,6 +25,7 @@ To update, `git pull`, run `install.sh` again, and log out and in. To remove it,
 - **Show log** follows the systemd journal (`journalctl --user --unit cordelia`), and **Start Cordelia** runs `systemctl --user start cordelia`.
 - **No Quit row:** an extension is switched off, not quit.
 - **No row for Login Items**, which are part of macOS.
+- **About has no release notes.** The Mac's button shows them in a window. Here they are on the [releases page](https://github.com/seed-drill/cordelia-node/releases).
 - **No log of clicks.** Each action shows a notification, as on the Mac.
 
 ## What it does not do

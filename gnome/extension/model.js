@@ -3,7 +3,7 @@
 // in the tests.
 
 /// The commit of the Mac menu that this one matches. See the README, "Keeping in step".
-export const TRACKS = 'ddfc5e5';
+export const TRACKS = '11b5646';
 
 // ── Settings ─────────────────────────────────────────────────────────────
 

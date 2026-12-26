@@ -191,7 +191,7 @@ export function buildMenu(m, {config, home, storedBytes = null, now = Date.now()
     if (!m.running) {
         rows.push(LINE, {
             title: 'Start Cordelia', act: {type: 'start-node'},
-            tip: 'It runs in the background and keeps memory in step',
+            tip: 'It runs in the background and keeps memory the same on all your computers',
         });
         return tree(rows);
     }
@@ -226,7 +226,8 @@ export function buildMenu(m, {config, home, storedBytes = null, now = Date.now()
     return tree(rows);
 }
 
-/// What is behind the menu, then the version, greyed.
+/// What is behind the menu. The versions, of Cordelia and of this menu, are in
+/// About Cordelia, and in no row of their own.
 function foot(m) {
     const rows = [LINE];
     if (m.installed) {
@@ -236,9 +237,6 @@ function foot(m) {
             {title: 'Show log', act: {type: 'show-log'},
                 tip: "Opens a terminal with the last lines of the node's log, and each new one"},
             {title: 'Refresh', act: {type: 'refresh'}, tip: 'Asks the node again now'});
-        const version = m.version || m.nodeVersion;
-        if (version)
-            rows.push(note(`Cordelia ${plain(version)}`));
     }
     rows.push({title: 'About Cordelia', act: {type: 'about'}});
     return rows;
